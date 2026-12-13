@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>2027 — سنة التغيير والنمو</title>
+<meta name="claude:search" content="لوحة تحكم شخصية بالعربية لعام 2027: متابعة العادات، حفظ القرآن، الوزن، الأهداف، مؤقت بومودورو، ويوميات الصور. تشبه مخططات Notion الجمالية بألوان الوردي والأخضر الهادئ.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#faf6ef;--card:#fffdf9;--ink:#4a3f38;--mut:#8a7f77;--rose:#d9a3a0;--sage:#a3b59a;--line:#eadfd2;--soft:#f3e7e2;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#241f1d;--card:#2e2826;--ink:#f1e8df;--mut:#b5a99f;--line:#443b37;--soft:#3a3029}}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Tajawal,'IBM Plex Sans Arabic',sans-serif;display:flex;min-height:100vh}
+nav{width:210px;background:var(--card);border-inline-end:1px solid var(--line);padding:16px 10px;position:sticky;top:0;height:100vh;overflow:auto;flex-shrink:0}
+nav h1{font:700 17px Georgia,serif;margin:4px 8px 14px;color:var(--rose)}
+nav a{display:block;padding:9px 12px;border-radius:12px;color:var(--ink);text-decoration:none;margin-bottom:3px}
+nav a.on,nav a:hover{background:var(--soft)}
+main{flex:1;min-width:0;padding:22px;max-width:1000px;margin:auto}
+h2{font:700 26px Georgia,'Tajawal',serif;margin:0 0 4px}.sub{color:var(--mut);margin:0 0 18px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:16px}
+.c{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:0 2px 10px #0000000a}
+.c.l{cursor:pointer}.c.l:hover{border-color:var(--rose)}
+.big{font-size:30px;font-weight:700}.m{color:var(--mut);font-size:14px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{background:var(--rose);color:#fff;border:0;border-radius:12px;padding:8px 16px;cursor:pointer}
+button.s{background:var(--soft);color:var(--ink)}button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--sage);outline-offset:2px}
+input,select,textarea{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:8px 12px;max-width:100%}
+.r{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.bar{height:8px;border-radius:9px;background:var(--soft);overflow:hidden}.bar i{display:block;height:100%;background:var(--sage)}
+.row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}.row label{flex:1}
+.empty{color:var(--mut);text-align:center;padding:22px}
+.ph{columns:3 160px;gap:10px}.ph figure{margin:0 0 10px;break-inside:avoid;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px}.ph img{width:100%;border-radius:10px;display:block}
+#toast{position:fixed;bottom:calc(18px + env(safe-area-inset-bottom,0px));inset-inline:0;margin:auto;width:max-content;background:var(--ink);color:var(--bg);padding:8px 18px;border-radius:20px;opacity:0;transition:.3s;pointer-events:none}
+.tm{font:700 56px Georgia,serif;text-align:center;direction:ltr}
+@media(max-width:700px){body{flex-direction:column}nav{width:100%;height:auto;position:static;display:flex;flex-wrap:wrap;gap:2px}nav h1{width:100%}nav a{padding:6px 10px}main{padding:14px}}
+</style>
+</head>
+<body>
+<nav aria-label="التنقل"><h1>2027 · سنة التغيير والنمو</h1></nav>
+<main id="app"></main><div id="toast" role="status"></div>
+<script>
+const $=id=>document.getElementById(id),h=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const key=d=>(d||new Date()).toLocaleDateString('sv'),uid=()=>Math.random().toString(36).slice(2,9);
+let S={habits:[],log:{},goals:[],quran:[],juz:0,tj:8,wt:[],tk:65,focus:[],f:25,b:5,photos:[],hd:null};
+const SEED=['حفظ القرآن','مراجعة القرآن','الاستغفار','الأذكار','الدعاء اليومي','شرب الماء','المشي والحركة','روتين البشرة الصباحي','روتين البشرة المسائي','وقت لنفسي'];
+let db=null;
+const idb=()=>new Promise((ok,no)=>{try{const q=indexedDB.open('y27',1);q.onupgradeneeded=()=>q.result.createObjectStore('kv');q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)}catch(e){no(e)}});
+const load=async()=>{try{db=await idb();const r=db.transaction('kv').objectStore('kv').get('s');await new Promise(k=>r.onsuccess=r.onerror=k);if(r.result)S={...S,...r.result}}catch(e){toast('تعذّر الحفظ الدائم في هذا المتصفح')}};
+const save=()=>{try{db&&db.transaction('kv','readwrite').objectStore('kv').put(S,'s')}catch(e){toast('تعذّر الحفظ')}};
+const toast=t=>{const e=$('toast');e.textContent=t;e.style.opacity=1;setTimeout(()=>e.style.opacity=0,1800)};
+const ring=(p,l,c='var(--rose)')=>{p=Math.max(0,Math.min(100,Math.round(p)));return `<div style="text-align:center"><svg width="90" height="90" viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.9" fill="none" stroke="var(--soft)" stroke-width="3"/><circle cx="18" cy="18" r="15.9" fill="none" stroke="${c}" stroke-width="3" stroke-linecap="round" stroke-dasharray="${p} 100" transform="rotate(-90 18 18)"/><text x="18" y="21" text-anchor="middle" font-size="8" fill="currentColor">${p}%</text></svg><div class="m">${l}</div></div>`};
+const bar=p=>`<div class="bar"><i style="width:${Math.min(100,p)}%"></i></div>`;
+const dayDone=d=>S.habits.length?Math.round(100*(S.log[d]||[]).filter(i=>S.habits.some(x=>x.id==i)).length/S.habits.length):0;
+const streak=id=>{let n=0,d=new Date();if(!(S.log[key(d)]||[]).includes(id))d.setDate(d.getDate()-1);while((S.log[key(d)]||[]).includes(id)){n++;d.setDate(d.getDate()-1)}return n};
+const NAV=[['home','الرئيسية'],['goals','أهدافي لعام 2027'],['habits','متابعتي اليومية'],['quran','القرآن الكريم'],['health','صحتي ووزني'],['focus','التركيز والمؤقت'],['memories','ذكرياتي وصوري'],['settings','الإعدادات والنسخ الاحتياطي']];
+const arD=d=>d.toLocaleDateString('ar',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+const hij=d=>d.toLocaleDateString('ar-SA-u-ca-islamic',{day:'numeric',month:'long',year:'numeric'});
+const P={
+home(){const n=new Date(),y=n.getFullYear(),a=new Date(y,0,1),e=new Date(y+1,0,1),yp=100*(n-a)/(e-a),dm=new Date(y,n.getMonth()+1,0).getDate(),mp=100*n.getDate()/dm,left=Math.ceil((new Date(2028,0,1)-n)/864e5),hr=n.getHours(),gr=hr<12?'صباح الخير':hr<18?'مساء الخير':'مساء النور',gp=S.goals.length?S.goals.reduce((s,g)=>s+g.p,0)/S.goals.length:0,L=(p,t,v)=>`<div class="c l" onclick="location.hash='${p}'"><div class="m">${t}</div><div class="big">${v}</div></div>`;
+return `<h2>أهلًا بكِ في رحلتك لعام 2027</h2><p class="sub">${gr} · ${arD(n)} · ${hij(n)}<br>خطوة صغيرة اليوم تكفي، ولا شيء يضيع إن غبتِ يومًا.</p>
+<div class="g"><div class="c"><div class="m">الساعة</div><div class="big" id="clk" style="direction:ltr"></div></div><div class="c r" style="justify-content:space-around">${ring(yp,'السنة')}${ring(mp,'الشهر','var(--sage)')}${ring(dayDone(key()),'عادات اليوم')}</div><div class="c"><div class="m">متبقٍ من 2027</div><div class="big">${Math.max(0,left)} يومًا</div></div></div>
+<div class="g">${L('goals','أهدافي',S.goals.length?Math.round(gp)+'% متوسط التقدم':'أضيفي هدفك الأول')}${L('quran','القرآن',S.juz+' / '+S.tj+' أجزاء')}${L('health','الوزن',S.wt.length?S.wt.at(-1).kg+' كغ':'لا سجلات بعد')}${L('habits','العادات',S.habits.length?dayDone(key())+'% اليوم':'ابدئي بعاداتك')}${L('focus','التركيز',S.focus.reduce((s,f)=>s+f.m,0)+' دقيقة')}${L('memories','الذكريات',S.photos.length+' صورة')}</div>`},
+goals(){return `<h2>أهدافي لعام 2027</h2><p class="sub">عدّلي أهدافك وتقدمك متى شئتِ.</p><div class="r"><input id="gn" placeholder="هدف جديد" aria-label="هدف جديد"><button onclick="A.gAdd()">إضافة</button></div><div class="g">${S.goals.map(g=>`<div class="c"><b>${h(g.n)}</b>${bar(g.p)}<div class="r"><input type="range" min="0" max="100" value="${g.p}" aria-label="التقدم" onchange="A.gP('${g.id}',this.value)"><span>${g.p}%</span></div><input value="${h(g.x)}" placeholder="الخطوة التالية" onchange="A.gX('${g.id}',this.value)"><button class="s" onclick="A.del(this,'goals','${g.id}')">حذف</button></div>`).join('')||'<div class="empty">لا أهداف بعد — اكتبي أول هدف لكِ فوق 🌿</div>'}</div>`},
+habits(){const d=S.hd||key(),L=S.log[d]||[];return `<h2>متابعتي اليومية</h2><p class="sub">${arD(new Date(d+'T12:00'))}</p><div class="r"><input type="date" value="${d}" onchange="S.hd=this.value;go()" aria-label="اليوم"><button class="s" onclick="S.hd=null;go()">اليوم</button><b>${dayDone(d)}% اليوم</b></div><div class="c">${S.habits.map(x=>`<div class="row"><input type="checkbox" id="h${x.id}" ${L.includes(x.id)?'checked':''} onchange="A.hT('${x.id}','${d}')"><label for="h${x.id}">${h(x.n)}</label><span class="m">${streak(x.id)?'🌿 '+streak(x.id)+' يوم متتالٍ':''}</span><button class="s" onclick="A.del(this,'habits','${x.id}')">حذف</button></div>`).join('')||'<div class="empty">لم تضيفي عادات بعد</div>'}</div><div class="r"><input id="hn" placeholder="عادة جديدة" aria-label="عادة جديدة"><button onclick="A.hAdd()">إضافة</button>${S.habits.length?'':'<button class="s" onclick="A.seed()">إضافة عادات مقترحة</button>'}</div>`},
+quran(){const nw=S.quran.filter(q=>q.t=='n'),rv=S.quran.filter(q=>q.t=='r'),sum=a=>a.reduce((s,q)=>s+q.p,0);return `<h2>رحلتي مع القرآن</h2><p class="sub">الحفظ الجديد منفصل عن المراجعة. الجزء يُعدّ مكتملًا بتأكيدكِ أنتِ فقط.</p><div class="g"><div class="c"><div class="m">أجزاء مؤكدة</div><div class="big">${S.juz} / ${S.tj}</div>${bar(100*S.juz/S.tj)}<div class="r"><button class="s" onclick="S.juz=Math.max(0,S.juz-1);save();go()">−</button><button onclick="S.juz++;save();go()">تأكيد إتمام جزء</button></div><div class="r"><span class="m">الهدف:</span><input type="number" min="1" value="${S.tj}" style="width:70px" onchange="S.tj=+this.value||8;save();go()"></div></div><div class="c"><div class="m">صفحات محفوظة</div><div class="big">${sum(nw)}</div></div><div class="c"><div class="m">صفحات مراجَعة</div><div class="big">${sum(rv)}</div></div></div>
+<div class="c"><div class="r"><select id="qt"><option value="n">حفظ جديد</option><option value="r">مراجعة</option></select><input id="qs" placeholder="السورة"><input id="qp" type="number" min="0.5" step="0.5" placeholder="عدد الصفحات" style="width:120px"><input id="qq" placeholder="ملاحظة"><button onclick="A.qAdd()">تسجيل</button></div>${S.quran.slice().reverse().map(q=>`<div class="row"><span>${q.t=='n'?'🌱 حفظ':'🔁 مراجعة'}</span><label>${h(q.s)} — ${q.p} ص <span class="m">${q.d} ${h(q.q)}</span></label><button class="s" onclick="A.del(this,'quran','${q.id}')">حذف</button></div>`).join('')||'<div class="empty">سجّلي أول جلسة حين تبدئين</div>'}</div>`},
+health(){const w=S.wt,last=w.at(-1);let svg='';if(w.length>1){const v=w.map(x=>x.kg),mn=Math.min(...v,S.tk)-1,mx=Math.max(...v,S.tk)+1,X=i=>10+i*280/(w.length-1),Y=k=>110-100*(k-mn)/(mx-mn);svg=`<svg viewBox="0 0 300 120" style="width:100%;direction:ltr"><line x1="0" x2="300" y1="${Y(S.tk)}" y2="${Y(S.tk)}" stroke="var(--sage)" stroke-dasharray="4"/><polyline fill="none" stroke="var(--rose)" stroke-width="2" points="${v.map((k,i)=>X(i)+','+Y(k)).join(' ')}"/></svg>`}
+return `<h2>صحتي ووزني</h2><p class="sub">نتابع بلطف ودون قسوة؛ الهدف الفهم لا الحكم.</p><div class="g"><div class="c"><div class="m">آخر وزن</div><div class="big">${last?last.kg+' كغ':'—'}</div>${last?`<div class="m">الفرق عن الهدف: ${(last.kg-S.tk).toFixed(1)} كغ</div>`:''}</div><div class="c"><div class="m">الهدف (قابل للتعديل)</div><input type="number" value="${S.tk}" style="width:90px" onchange="S.tk=+this.value||65;save();go()"> كغ</div></div><div class="c">${svg||'<div class="empty">سجّلي وزنين على الأقل لرسم المنحنى</div>'}<div class="r"><input id="wd" type="date" value="${key()}"><input id="wk" type="number" step="0.1" placeholder="الوزن كغ" style="width:110px"><input id="ws" type="number" placeholder="الخطوات" style="width:110px"><button onclick="A.wAdd()">تسجيل</button></div>${w.slice().reverse().map(x=>`<div class="row"><label>${x.d} — ${x.kg} كغ ${x.s?'· '+x.s+' خطوة':''}</label><button class="s" onclick="A.del(this,'wt','${x.id}')">حذف</button></div>`).join('')}</div>`},
+focus(){const t=S.focus.filter(f=>f.d==key());return `<h2>التركيز والمؤقت</h2><p class="sub">جلسات اليوم: ${t.length} · إجمالي التركيز: ${S.focus.reduce((s,f)=>s+f.m,0)} دقيقة</p><div class="c"><div class="m" id="tl" style="text-align:center"></div><div class="tm" id="tm"></div><div class="r" style="justify-content:center"><button onclick="A.tStart()" id="tb"></button><button class="s" onclick="A.tReset()">إعادة</button></div><div class="r" style="justify-content:center">تركيز <input type="number" min="1" value="${S.f}" style="width:70px" onchange="S.f=+this.value||25;save();A.tReset()"> استراحة <input type="number" min="1" value="${S.b}" style="width:70px" onchange="S.b=+this.value||5;save();A.tReset()"></div></div>`},
+memories(){return `<h2>ذكرياتي وصوري</h2><p class="sub">صوركِ تُحفظ في متصفحكِ وتبقى بعد التحديث.</p><div class="r"><input id="pc" placeholder="وصف قصير"><input id="pf" type="file" accept="image/*" multiple aria-label="رفع صور"><button onclick="A.pAdd()">رفع</button></div><div class="ph">${S.photos.slice().reverse().map(p=>`<figure><img src="${p.u}" alt="${h(p.c)}"><div class="m">${p.d} ${h(p.c)}</div><button class="s" onclick="A.del(this,'photos','${p.id}')">حذف</button></figure>`).join('')||'<div class="empty">معرضكِ ينتظر أول لحظة جميلة 📷</div>'}</div>`},
+settings(){return `<h2>الإعدادات والنسخ الاحتياطي</h2><p class="sub">بياناتكِ محلية على هذا المتصفح فقط. انسخي النص أدناه واحفظيه في ملف بين وقت وآخر.</p><div class="c"><div class="r"><button onclick="A.exp()">إظهار نسخة احتياطية</button><button class="s" onclick="A.imp()">استعادة من النص</button></div><textarea id="bk" rows="8" style="width:100%;direction:ltr" placeholder="الصقي النسخة هنا للاستعادة"></textarea></div>`}};
+const A={
+gAdd(){const n=$('gn').value.trim();if(!n)return toast('اكتبي اسم الهدف');S.goals.push({id:uid(),n,p:0,x:''});save();go();toast('أُضيف هدفكِ 🌿')},
+gP(i,v){S.goals.find(g=>g.id==i).p=+v;save();go()},gX(i,v){S.goals.find(g=>g.id==i).x=v;save()},
+hT(id,d){const L=S.log[d]||(S.log[d]=[]),i=L.indexOf(id);i<0?L.push(id):L.splice(i,1);save();go()},
+hAdd(){const n=$('hn').value.trim();if(!n)return toast('اكتبي اسم العادة');S.habits.push({id:uid(),n});save();go()},
+seed(){SEED.forEach(n=>S.habits.push({id:uid(),n}));save();go()},
+qAdd(){const p=+$('qp').value,s=$('qs').value.trim();if(!s||!(p>0))return toast('أدخلي السورة وعدد الصفحات');S.quran.push({id:uid(),t:$('qt').value,s,p,q:$('qq').value,d:key()});save();go();toast('بارك الله فيكِ 🤍')},
+wAdd(){const k=+$('wk').value,d=$('wd').value;if(!(k>20&&k<300)||!d)return toast('أدخلي تاريخًا ووزنًا صحيحين');S.wt=S.wt.filter(x=>x.d!=d);S.wt.push({id:uid(),d,kg:k,s:+$('ws').value||0});S.wt.sort((a,b)=>a.d<b.d?-1:1);save();go()},
+async pAdd(){const fs=[...$('pf').files];if(!fs.length)return toast('اختاري صورة أولًا');for(const f of fs){const u=await new Promise(ok=>{const im=new Image;im.onload=()=>{const r=Math.min(1,900/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*r;c.height=im.height*r;c.getContext('2d').drawImage(im,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',.75))};im.src=URL.createObjectURL(f)});S.photos.push({id:uid(),u,c:$('pc').value,d:key()})}save();go();toast('حُفظت الصور')},
+del(b,k,id){if(!b.dataset.a){b.dataset.a=1;b.textContent='تأكيد الحذف؟';return}S[k]=S[k].filter(x=>x.id!=id);save();go()},
+exp(){$('bk').value=JSON.stringify(S);$('bk').select()},
+imp(){try{const o=JSON.parse($('bk').value);if(!o||!Array.isArray(o.habits))throw 0;S={...S,...o};save();toast('تمت الاستعادة');go()}catch(e){toast('النص غير صالح')}}};
+// timer based on end timestamp
+let T={m:'f',end:0,left:null};
+const dur=()=>(T.m=='f'?S.f:S.b)*6e4;
+const fmt=ms=>{const s=Math.max(0,Math.ceil(ms/1e3));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
+A.tStart=()=>{if(T.end){T.left=T.end-Date.now();T.end=0}else{if('Notification' in window&&Notification.permission=='default')Notification.requestPermission();T.end=Date.now()+(T.left??dur())}tick()};
+A.tReset=()=>{T={m:'f',end:0,left:null};tick()};
+function tick(){const c=$('clk');if(c)c.textContent=new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});if(!$('tm'))return;let l=T.end?T.end-Date.now():(T.left??dur());if(T.end&&l<=0){if(T.m=='f'){S.focus.push({d:key(),m:S.f});save()}if('Notification' in window&&Notification.permission=='granted')new Notification(T.m=='f'?'انتهى وقت التركيز، استريحي قليلًا':'حان وقت التركيز');T={m:T.m=='f'?'b':'f',end:0,left:null};toast('اكتملت الجلسة 🌿');return go()}$('tm').textContent=fmt(l);$('tl').textContent=T.m=='f'?'وقت التركيز':'استراحة';$('tb').textContent=T.end?'إيقاف مؤقت':(T.left!=null?'استئناف':'ابدأ')}
+function go(){const k=(location.hash.slice(1)||'home');const p=P[k]?k:'home';document.querySelectorAll('nav a').forEach(a=>a.className=a.dataset.k==p?'on':'');$('app').innerHTML=P[p]();tick()}
+document.querySelector('nav').insertAdjacentHTML('beforeend',NAV.map(([k,t])=>`<a href="#${k}" data-k="${k}">${t}</a>`).join(''));
+addEventListener('hashchange',go);setInterval(tick,500);document.addEventListener('visibilitychange',tick);
+load().then(go);
+</script>
+</body>
+</html>
